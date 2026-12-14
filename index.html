@@ -1,0 +1,1289 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portofolio JasaRasa — Studi Kasus UI/UX</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    globalThis.tailwind = globalThis.tailwind || {};
+    globalThis.tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'primary': '#247C78',
+            'on-primary': '#FFFFFF',
+            'cream': '#FFF8EE',
+            'on-cream': '#0E1E1D',
+            'surface': '#FFFFFF',
+            'on-surface': '#0E1E1D',
+            'surface-container-low': '#FFF8EE',
+            'surface-container': '#E8F3F1',
+            'surface-container-high': '#CEE6DA',
+            'mint': '#CEE6DA',
+            'on-mint': '#1A5C59',
+            'tint': '#E8F3F1',
+            'on-tint': '#1A5C59',
+            'orange-accent': '#F38A08',
+            'on-orange-accent': '#0E1E1D',
+            'slate': '#5D737D',
+            'outline': '#DEDADA',
+            'outline-variant': '#DEDADA',
+            'error': '#C62828',
+            'on-error': '#FFFFFF',
+          },
+          borderRadius: {
+            'sm': '8px',
+            'DEFAULT': '16px',
+            'md': '16px',
+            'lg': '20px',
+            'xl': '24px',
+            'full': '9999px',
+          },
+          spacing: {
+            'gutter-xs': '4px',
+            'gutter-sm': '8px',
+            'gutter-md': '16px',
+            'gutter-lg': '24px',
+            'gutter-xl': '32px',
+            'section': '64px',
+            'page-margin': '32px',
+          },
+          fontFamily: {
+            'display': ['"Poppins"', 'sans-serif'],
+            'headline': ['"Poppins"', 'sans-serif'],
+            'title': ['"Poppins"', 'sans-serif'],
+            'body': ['"Inter"', 'sans-serif'],
+            'label': ['"Inter"', 'sans-serif'],
+          },
+          fontSize: {
+            'display-lg': ['56px', { lineHeight: '64px', letterSpacing: '-1px', fontWeight: '700' }],
+            'display-lg-mobile': ['32px', { lineHeight: '40px', letterSpacing: '-0.5px', fontWeight: '700' }],
+            'display-md': ['44px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '700' }],
+            'display-md-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+            'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+            'headline-lg-mobile': ['26px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+            'headline-md': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '600' }],
+            'headline-sm': ['22px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+            'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+            'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+            'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+            'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+            'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+            'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+            'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '500' }],
+            'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '500' }],
+          },
+          transitionDuration: {
+            'state-change': '150ms',
+            'surface-enter': '250ms',
+          }
+        },
+      },
+    };
+  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet" />
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    @keyframes marquee-scroll {
+      0% { transform: translate3d(0%, 0, 0); }
+      100% { transform: translate3d(-50%, 0, 0); }
+    }
+    .animate-marquee {
+      display: flex;
+      width: max-content;
+      will-change: transform;
+      animation: marquee-scroll 22s linear infinite !important;
+    }
+    .animate-marquee:hover {
+      animation-play-state: paused;
+    }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #ffffff !important; }
+    }
+  </style>
+</head>
+<body class="bg-cream text-on-cream font-body antialiased selection:bg-mint selection:text-on-mint">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- 1. STICKY NAVBAR -->
+    <header class="sticky top-0 z-50 bg-cream/95 backdrop-blur border-b border-outline no-print">
+      <div class="max-w-[1240px] mx-auto px-gutter-md md:px-page-margin h-20 flex items-center justify-between gap-gutter-md">
+        <!-- Logo JasaRasa -->
+        <a href="#hero" class="flex items-center gap-gutter-sm shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-sm">
+          <img src="assets/logo-jasarasa.png" alt="Logo JasaRasa" class="w-11 h-11 rounded-md object-contain bg-surface p-1 border border-outline shadow-sm" />
+          <span class="font-headline text-headline-sm text-on-cream tracking-tight">JasaRasa</span>
+        </a>
+
+        <!-- Navigation Links -->
+        <nav class="hidden lg:flex items-center gap-gutter-lg" aria-label="Navigasi utama">
+          <a href="#profil" class="font-body text-body-sm font-medium text-slate hover:text-primary transition-colors duration-state-change">Profil</a>
+          <a href="#empathize" class="font-body text-body-sm font-medium text-slate hover:text-primary transition-colors duration-state-change">Empathize</a>
+          <a href="#define" class="font-body text-body-sm font-medium text-slate hover:text-primary transition-colors duration-state-change">Define</a>
+          <a href="#ideate" class="font-body text-body-sm font-medium text-slate hover:text-primary transition-colors duration-state-change">Ideate</a>
+          <a href="#prototype" class="font-body text-body-sm font-medium text-slate hover:text-primary transition-colors duration-state-change">Prototype</a>
+          <a href="#test" class="font-body text-body-sm font-medium text-slate hover:text-primary transition-colors duration-state-change">Test</a>
+          <a href="#refleksi" class="font-body text-body-sm font-medium text-slate hover:text-primary transition-colors duration-state-change">Refleksi</a>
+          <a href="#creator" class="font-body text-body-sm font-medium text-slate hover:text-primary transition-colors duration-state-change">Creator</a>
+        </nav>
+
+        <!-- Primary CTA -->
+        <div class="flex items-center gap-gutter-sm">
+          <button type="button" onclick="window.print()" class="hidden sm:inline-flex items-center justify-center gap-1.5 bg-surface text-on-surface border border-outline font-headline text-label-md px-4 py-2.5 rounded-full hover:bg-tint transition-colors">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">print</span>
+            <span>PDF</span>
+          </button>
+          <a href="#prototype" class="inline-flex items-center justify-center gap-gutter-sm bg-primary text-on-primary font-headline text-label-lg px-gutter-lg py-2.5 rounded-full shadow-sm hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change">
+            <span>Lihat Prototype</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1">
+
+      <!-- 2. HERO SECTION -->
+      <section id="hero" class="max-w-[1240px] mx-auto px-gutter-md md:px-page-margin py-gutter-xl md:py-section">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+          <!-- Left Column -->
+          <div class="lg:col-span-6 flex flex-col gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-sm">
+              <span class="inline-flex items-center self-start gap-gutter-xs bg-tint text-on-tint px-gutter-md py-1.5 rounded-full font-label text-label-md">
+                <span class="material-symbols-outlined text-[16px]" aria-hidden="true">school</span>
+                Portofolio Mata Kuliah UI/UX · Politeknik Negeri Madiun
+              </span>
+              <h1 class="font-headline text-display-lg-mobile md:text-display-lg text-on-cream text-balance">
+                JasaRasa
+              </h1>
+              <p class="font-headline text-headline-sm text-primary">
+                Rasa lokal. Jasa andalan.
+              </p>
+              <p class="font-body text-body-lg text-slate max-w-prose text-pretty">
+                Aplikasi direktori informasi UMKM lokal dua sisi yang membantu pengguna mencari usaha berdasarkan kategori (Makanan, Minuman, Jasa, dan Kerajinan), melihat detail informasi toko, menyimpan ke Favorit, serta mengirim pesan langsung ke penjual sekaligus memudahkan pemilik usaha mengunggah dan mengelola profil tokonya.
+              </p>
+            </div>
+
+            <!-- Buttons -->
+            <div class="flex flex-wrap items-center gap-gutter-md">
+              <a href="#prototype" class="inline-flex items-center justify-center gap-gutter-sm bg-primary text-on-primary font-headline text-label-lg px-gutter-lg py-3.5 rounded-full shadow-sm hover:opacity-90 transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">play_circle</span>
+                <span>Coba Prototype</span>
+              </a>
+              <a href="https://www.figma.com/design/R9MGj79TvccbE0nyXEElwR/Untitled?node-id=0-1&p=f&t=SWtdkbeSW4hSCIa4-0" target="_blank" rel="noopener" class="inline-flex items-center justify-center gap-gutter-sm bg-surface text-on-surface border border-outline font-headline text-label-lg px-gutter-lg py-3.5 rounded-full hover:bg-tint transition-colors duration-state-change">
+                <span>Buka Desain Figma</span>
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">open_in_new</span>
+              </a>
+              <a href="#profil" class="inline-flex items-center justify-center gap-gutter-sm bg-tint text-on-tint border border-outline font-headline text-label-lg px-gutter-lg py-3.5 rounded-full hover:bg-mint transition-colors duration-state-change">
+                <span>Mulai Baca</span>
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_downward</span>
+              </a>
+            </div>
+
+            <!-- Filosofi Desain Card -->
+            <div class="bg-surface border border-outline rounded-xl p-gutter-lg shadow-[0_8px_24px_rgba(14,30,29,0.06)] flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between">
+                <h2 class="font-headline text-title-md text-on-surface">Filosofi desain</h2>
+                <span class="inline-flex items-center bg-mint text-on-mint px-3 py-1 rounded-full font-label text-label-sm">3 Prinsip Inti</span>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md">
+                <div class="bg-cream rounded-md p-gutter-md flex flex-col gap-gutter-xs">
+                  <span class="font-headline text-title-md text-primary">Hangat</span>
+                  <p class="font-body text-body-sm text-slate">Ramah, akrab, dan mudah dipahami semua kalangan.</p>
+                </div>
+                <div class="bg-cream rounded-md p-gutter-md flex flex-col gap-gutter-xs">
+                  <span class="font-headline text-title-md text-primary">Informatif</span>
+                  <p class="font-body text-body-sm text-slate">Detail alamat, jam buka, harga, dan kategori terlihat jelas.</p>
+                </div>
+                <div class="bg-cream rounded-md p-gutter-md flex flex-col gap-gutter-xs">
+                  <span class="font-headline text-title-md text-primary">Bermanfaat</span>
+                  <p class="font-body text-body-sm text-slate">Fokus pada simpan Favorit &amp; kontak langsung penjual.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column: Real High-Fidelity Phone Mockup + 4 Floating Badges -->
+          <div class="lg:col-span-6 flex justify-center relative py-gutter-lg">
+            <!-- Floating Badges -->
+            <div class="hidden sm:flex items-center gap-gutter-xs bg-surface border border-outline px-gutter-md py-2 rounded-full shadow-[0_8px_24px_rgba(14,30,29,0.08)] absolute top-6 left-2 md:left-6 z-20">
+              <span class="material-symbols-outlined text-primary text-[18px]" aria-hidden="true">storefront</span>
+              <span class="font-headline text-label-lg text-on-surface">Direktori UMKM</span>
+            </div>
+            <div class="hidden sm:flex items-center gap-gutter-xs bg-mint text-on-mint px-gutter-md py-2 rounded-full shadow-[0_8px_24px_rgba(14,30,29,0.08)] absolute top-20 right-0 md:right-4 z-20">
+              <span class="material-symbols-outlined text-on-mint text-[18px]" aria-hidden="true">favorite</span>
+              <span class="font-headline text-label-lg text-on-mint">Simpan Favorit</span>
+            </div>
+            <div class="hidden sm:flex items-center gap-gutter-xs bg-orange-accent text-on-orange-accent px-gutter-md py-2 rounded-full shadow-[0_8px_24px_rgba(14,30,29,0.08)] absolute bottom-24 left-0 md:left-4 z-20">
+              <span class="material-symbols-outlined text-on-orange-accent text-[18px]" aria-hidden="true">chat</span>
+              <span class="font-headline text-label-lg text-on-orange-accent">Chat Penjual</span>
+            </div>
+            <div class="hidden sm:flex items-center gap-gutter-xs bg-surface border border-outline px-gutter-md py-2 rounded-full shadow-[0_8px_24px_rgba(14,30,29,0.08)] absolute bottom-10 right-2 md:right-8 z-20">
+              <span class="material-symbols-outlined text-primary text-[18px]" aria-hidden="true">category</span>
+              <span class="font-headline text-label-lg text-on-surface">4 Kategori Lokal</span>
+            </div>
+
+            <!-- Phone Frame Showing Real Figma Screen -->
+            <div class="w-[310px] bg-on-cream rounded-xl p-3 shadow-[0_24px_48px_rgba(14,30,29,0.18)] border-4 border-on-cream relative z-10 cursor-zoom-in" onclick="openLightbox('assets/untitled5/06 a· Beranda.png', 'Layar Beranda JasaRasa')">
+              <div class="bg-surface rounded-lg overflow-hidden">
+                <img src="assets/untitled5/06 a· Beranda.png" alt="Tampilan Beranda JasaRasa" class="w-full h-[540px] object-contain bg-surface block" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. MARQUEE STRIP -->
+      <div class="bg-primary text-on-primary py-3.5 overflow-hidden border-y border-primary" aria-label="Alur Design Thinking">
+        <div class="animate-marquee font-headline text-label-lg tracking-wider uppercase whitespace-nowrap">
+          <div class="flex shrink-0 items-center gap-gutter-xl pr-gutter-xl">
+            <span>JASARASA • 01 EMPATHIZE • 02 DEFINE • 03 IDEATE • 04 PROTOTYPE • 05 TEST • 06 REFLEKSI</span>
+            <span>JASARASA • 01 EMPATHIZE • 02 DEFINE • 03 IDEATE • 04 PROTOTYPE • 05 TEST • 06 REFLEKSI</span>
+          </div>
+          <div class="flex shrink-0 items-center gap-gutter-xl pr-gutter-xl" aria-hidden="true">
+            <span>JASARASA • 01 EMPATHIZE • 02 DEFINE • 03 IDEATE • 04 PROTOTYPE • 05 TEST • 06 REFLEKSI</span>
+            <span>JASARASA • 01 EMPATHIZE • 02 DEFINE • 03 IDEATE • 04 PROTOTYPE • 05 TEST • 06 REFLEKSI</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. PROFIL PROYEK -->
+      <section id="profil" class="max-w-[1240px] mx-auto px-gutter-md md:px-page-margin py-section">
+        <div class="flex flex-col gap-gutter-xl">
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-headline text-label-lg text-primary uppercase tracking-wider">Ringkasan Studi Kasus</span>
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-cream">Profil Proyek</h2>
+          </div>
+
+          <!-- 4 Numbered Cards -->
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter-lg items-stretch">
+            <article class="bg-surface border border-outline rounded-xl p-gutter-lg shadow-[0_8px_24px_rgba(14,30,29,0.06)] flex flex-col gap-gutter-sm h-full">
+              <span class="font-headline text-headline-md text-primary tabular-nums">01</span>
+              <h3 class="font-headline text-title-lg text-on-surface">Produk</h3>
+              <p class="font-body text-body-sm text-slate text-pretty">
+                <strong>JasaRasa</strong>, aplikasi direktori informasi UMKM lokal untuk menelusuri kategori Makanan, Minuman, Jasa, dan Kerajinan serta menghubungi pemilik usaha secara langsung.
+              </p>
+            </article>
+
+            <article class="bg-surface border border-outline rounded-xl p-gutter-lg shadow-[0_8px_24px_rgba(14,30,29,0.06)] flex flex-col gap-gutter-sm h-full">
+              <span class="font-headline text-headline-md text-primary tabular-nums">02</span>
+              <h3 class="font-headline text-title-lg text-on-surface">Pengguna Sasaran</h3>
+              <p class="font-body text-body-sm text-slate text-pretty">
+                Dua sisi pengguna: masyarakat lokal pencari kuliner, jasa harian, atau kerajinan sekitar, serta pemilik UMKM lokal yang mengunggah katalog toko dan menerima pesan masuk.
+              </p>
+            </article>
+
+            <article class="bg-surface border border-outline rounded-xl p-gutter-lg shadow-[0_8px_24px_rgba(14,30,29,0.06)] flex flex-col gap-gutter-sm h-full">
+              <span class="font-headline text-headline-md text-primary tabular-nums">03</span>
+              <h3 class="font-headline text-title-lg text-on-surface">Masalah Awal</h3>
+              <p class="font-body text-body-sm text-slate text-pretty">
+                Pengguna kesulitan menemukan informasi UMKM sekitar yang akurat (alamat, jam buka, harga, kontak), sementara pelaku UMKM belum punya wadah terpusat untuk mempromosikan tokonya.
+              </p>
+            </article>
+
+            <article class="bg-surface border border-outline rounded-xl p-gutter-lg shadow-[0_8px_24px_rgba(14,30,29,0.06)] flex flex-col gap-gutter-sm h-full">
+              <span class="font-headline text-headline-md text-primary tabular-nums">04</span>
+              <h3 class="font-headline text-title-lg text-on-surface">Tujuan Perancangan</h3>
+              <p class="font-body text-body-sm text-slate text-pretty">
+                Merancang direktori UMKM yang hangat dan ringkas: pengguna dapat mencari, melihat kategori, menyimpan ke Favorit, dan mengirim pesan ke penjual, serta penjual mudah mengelola tokonya.
+              </p>
+            </article>
+          </div>
+
+          <!-- Tim Proyek: 5 Member Cards -->
+          <div class="flex flex-col gap-gutter-md">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-xs">
+              <h3 class="font-headline text-headline-sm text-on-cream">Tim Proyek</h3>
+              <span class="font-body text-body-sm text-slate">Perancangan UI/UX · Teknologi Rekayasa Perangkat Lunak · Politeknik Negeri Madiun</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-gutter-md items-stretch">
+              <!-- Member 1 -->
+              <article class="bg-surface border border-outline rounded-xl p-gutter-md shadow-[0_8px_24px_rgba(14,30,29,0.06)] flex flex-col items-center text-center justify-between gap-gutter-sm h-full">
+                <div class="flex flex-col items-center gap-gutter-sm">
+                  <div class="w-16 h-16 rounded-full bg-tint text-on-tint border border-outline flex items-center justify-center">
+                    <span class="material-symbols-outlined text-[28px]" aria-hidden="true">person</span>
+                  </div>
+                  <div class="flex flex-col gap-0.5">
+                    <h4 class="font-headline text-title-md text-on-surface text-balance">Nadya Nur Kamila</h4>
+                    <span class="font-body text-label-sm text-slate tabular-nums">TRPL 3B</span>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Member 2 -->
+              <article class="bg-surface border border-outline rounded-xl p-gutter-md shadow-[0_8px_24px_rgba(14,30,29,0.06)] flex flex-col items-center text-center justify-between gap-gutter-sm h-full">
+                <div class="flex flex-col items-center gap-gutter-sm">
+                  <div class="w-16 h-16 rounded-full bg-tint text-on-tint border border-outline flex items-center justify-center">
+                    <span class="material-symbols-outlined text-[28px]" aria-hidden="true">person</span>
+                  </div>
+                  <div class="flex flex-col gap-0.5">
+                    <h4 class="font-headline text-title-md text-on-surface text-balance">Viola Puspa Kirana</h4>
+                    <span class="font-body text-label-sm text-slate tabular-nums">TRPL 3B</span>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Member 3 -->
+              <article class="bg-surface border border-outline rounded-xl p-gutter-md shadow-[0_8px_24px_rgba(14,30,29,0.06)] flex flex-col items-center text-center justify-between gap-gutter-sm h-full">
+                <div class="flex flex-col items-center gap-gutter-sm">
+                  <div class="w-16 h-16 rounded-full bg-tint text-on-tint border border-outline flex items-center justify-center">
+                    <span class="material-symbols-outlined text-[28px]" aria-hidden="true">person</span>
+                  </div>
+                  <div class="flex flex-col gap-0.5">
+                    <h4 class="font-headline text-title-md text-on-surface text-balance">Lathifah Widya Zahra</h4>
+                    <span class="font-body text-label-sm text-slate tabular-nums">TRPL 3B</span>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Member 4 -->
+              <article class="bg-surface border border-outline rounded-xl p-gutter-md shadow-[0_8px_24px_rgba(14,30,29,0.06)] flex flex-col items-center text-center justify-between gap-gutter-sm h-full">
+                <div class="flex flex-col items-center gap-gutter-sm">
+                  <div class="w-16 h-16 rounded-full bg-tint text-on-tint border border-outline flex items-center justify-center">
+                    <span class="material-symbols-outlined text-[28px]" aria-hidden="true">person</span>
+                  </div>
+                  <div class="flex flex-col gap-0.5">
+                    <h4 class="font-headline text-title-md text-on-surface text-balance">Tiara Maya</h4>
+                    <span class="font-body text-label-sm text-slate tabular-nums">TRPL 3B</span>
+                  </div>
+                </div>
+              </article>
+
+              <!-- Member 5 -->
+              <article class="bg-surface border border-outline rounded-xl p-gutter-md shadow-[0_8px_24px_rgba(14,30,29,0.06)] flex flex-col items-center text-center justify-between gap-gutter-sm h-full">
+                <div class="flex flex-col items-center gap-gutter-sm">
+                  <div class="w-16 h-16 rounded-full bg-tint text-on-tint border border-outline flex items-center justify-center">
+                    <span class="material-symbols-outlined text-[28px]" aria-hidden="true">person</span>
+                  </div>
+                  <div class="flex flex-col gap-0.5">
+                    <h4 class="font-headline text-title-md text-on-surface text-balance">Wahyu Zizi F.R</h4>
+                    <span class="font-body text-label-sm text-slate tabular-nums">TRPL 3B</span>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <!-- Kontribusi Tim Card -->
+            <article class="bg-surface border border-outline rounded-xl p-gutter-lg shadow-[0_8px_24px_rgba(14,30,29,0.06)] flex flex-col gap-gutter-md">
+              <h4 class="font-headline text-title-lg text-on-surface">Kontribusi Tim</h4>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+                <div class="bg-cream rounded-md p-gutter-md flex flex-col gap-1">
+                  <span class="font-headline text-label-lg text-primary">Dikerjakan bersama oleh seluruh anggota</span>
+                  <p class="font-body text-body-sm text-on-cream text-pretty">
+                    Proses wawancara, Empathize, Define, Ideate (HMW, brainstorming, sketsa, flowchart, wireflow, wireframe), Test, dan Refleksi.
+                  </p>
+                </div>
+                <div class="bg-mint rounded-md p-gutter-md flex flex-col gap-1">
+                  <span class="font-headline text-label-lg text-on-mint">Prototipe &amp; UI Kit</span>
+                  <p class="font-body text-body-sm text-on-mint text-pretty">
+                    Dikerjakan oleh Nadya Nur Kamila.
+                  </p>
+                </div>
+              </div>
+              <p class="font-label text-label-sm text-slate">
+                Perancangan UI/UX · Teknologi Rekayasa Perangkat Lunak · Politeknik Negeri Madiun · Dosen: Rahmania Kumalasari, S.Kom., M.Kom.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. 01 EMPATHIZE -->
+      <section id="empathize" class="max-w-[1240px] mx-auto px-gutter-md md:px-page-margin py-section border-t border-outline">
+        <div class="flex flex-col gap-gutter-xl">
+          <!-- Section Header -->
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-md">
+              <span class="font-headline text-display-lg-mobile md:text-display-lg text-primary tabular-nums leading-none">01</span>
+              <div class="flex flex-col gap-1">
+                <span class="font-label text-label-md text-slate uppercase tracking-wider">Empathize</span>
+                <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-cream">Memahami Pengguna</h2>
+              </div>
+            </div>
+            <p class="font-body text-body-md text-slate max-w-xl text-pretty">
+              Kami melakukan riset kualitatif dengan mewawancarai <strong>5 orang responden</strong> pengguna lokal (identitas disamarkan menjadi R01–R05 sesuai ketentuan privasi praktikum) untuk menggali kebutuhan informasi UMKM dan menyusun User Persona.
+            </p>
+          </div>
+
+          <!-- Grid: Metodologi Riset + Key Interview Insights -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
+            <!-- Metodologi Riset Card -->
+            <article class="lg:col-span-4 bg-surface border border-outline rounded-xl p-gutter-lg shadow-[0_8px_24px_rgba(14,30,29,0.06)] flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-md">
+                <div class="w-12 h-12 rounded-md bg-tint text-on-tint flex items-center justify-center">
+                  <span class="material-symbols-outlined text-[24px]" aria-hidden="true">record_voice_over</span>
+                </div>
+                <h3 class="font-headline text-title-lg text-on-surface">Metodologi Riset</h3>
+                <ul class="flex flex-col gap-gutter-sm font-body text-body-sm text-slate">
+                  <li class="flex items-start gap-2">
+                    <span class="material-symbols-outlined text-primary text-[18px] mt-0.5" aria-hidden="true">check_circle</span>
+                    <span><strong>Wawancara:</strong> Wawancara kualitatif terhadap 5 orang responden pengguna lokal untuk menyusun User Persona.</span>
+                  </li>
+                  <li class="flex items-start gap-2">
+                    <span class="material-symbols-outlined text-primary text-[18px] mt-0.5" aria-hidden="true">check_circle</span>
+                    <span><strong>Observasi:</strong> Mengamati langsung kebiasaan pengguna saat mencari informasi usaha/UMKM di media sejenis.</span>
+                  </li>
+                  <li class="flex items-start gap-2">
+                    <span class="material-symbols-outlined text-primary text-[18px] mt-0.5" aria-hidden="true">check_circle</span>
+                    <span><strong>Kuesioner Singkat &amp; Catatan:</strong> Validasi masalah utama dan pengelompokan kendala pengguna.</span>
+                  </li>
+                </ul>
+              </div>
+              <div class="bg-cream rounded-md p-3.5 flex items-center justify-between">
+                <span class="font-label text-label-sm text-slate">Privasi Partisipan</span>
+                <span class="font-headline text-label-lg text-on-cream">Disamarkan (R01–R05)</span>
+              </div>
+            </article>
+
+            <!-- Key Interview Insights Card -->
+            <article class="lg:col-span-8 bg-surface border border-outline rounded-xl p-gutter-lg shadow-[0_8px_24px_rgba(14,30,29,0.06)] flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between">
+                <h3 class="font-headline text-title-lg text-on-surface">Key Interview Insights</h3>
+                <span class="bg-mint text-on-mint px-3 py-1 rounded-full font-label text-label-sm">4 Temuan Utama</span>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+                <div class="bg-cream rounded-md p-gutter-md flex flex-col gap-1">
+                  <span class="font-headline text-label-lg text-primary">Tampilan Terlalu Ribet</span>
+                  <p class="font-body text-body-sm text-on-cream">Pengguna merasa frustrasi ketika antarmuka terlalu padat sehingga informasi UMKM yang dicari sulit ditemukan.</p>
+                </div>
+                <div class="bg-cream rounded-md p-gutter-md flex flex-col gap-1">
+                  <span class="font-headline text-label-lg text-primary">Informasi UMKM Kurang Jelas</span>
+                  <p class="font-body text-body-sm text-on-cream">Sulit mengetahui alamat lengkap, jam buka, kisaran harga produk/jasa, dan kontak pemilik usaha secara cepat.</p>
+                </div>
+                <div class="bg-cream rounded-md p-gutter-md flex flex-col gap-1">
+                  <span class="font-headline text-label-lg text-primary">Butuh Komunikasi Langsung</span>
+                  <p class="font-body text-body-sm text-on-cream">Pengguna menginginkan fitur kirim pesan langsung ke penjual untuk bertanya stok atau info usaha tanpa alur checkout rumit.</p>
+                </div>
+                <div class="bg-cream rounded-md p-gutter-md flex flex-col gap-1">
+                  <span class="font-headline text-label-lg text-primary">Preferensi Desain &amp; Favorit</span>
+                  <p class="font-body text-body-sm text-on-cream">Menginginkan tampilan bersih, kekinian, mudah dipahami, serta fitur Favorit untuk menyimpan toko langganan.</p>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Figma Embed: Riset & Wawancara -->
+          <div class="bg-surface border border-outline rounded-xl p-gutter-lg shadow-[0_8px_24px_rgba(14,30,29,0.06)] flex flex-col gap-gutter-md">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <div class="w-10 h-10 rounded-md bg-mint text-on-mint flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-[22px]" aria-hidden="true">description</span>
+                </div>
+                <div>
+                  <h3 class="font-headline text-title-lg text-on-surface">Dokumentasi Wawancara, Observasi &amp; Riset (Figma)</h3>
+                  <p class="font-body text-body-sm text-slate">Klik langsung di dalam kanvas Figma di bawah atau buka di tab baru.</p>
+                </div>
+              </div>
+              <a href="https://www.figma.com/design/Qbyzyl7TkqaFQmP6zVwwXj/UI-UX-Project?node-id=34-2&t=aZdMoc4s8Vpc7FbK-0" target="_blank" rel="noopener" class="inline-flex items-center gap-gutter-xs bg-primary text-on-primary font-headline text-label-lg px-gutter-lg py-2.5 rounded-full hover:opacity-90 transition-colors shrink-0">
+                <span>Buka di Figma</span>
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">open_in_new</span>
+              </a>
+            </div>
+            <iframe class="w-full h-[440px] rounded-lg border border-outline bg-cream" src="https://www.figma.com/embed?embed_host=share&url=https%3A%2F%2Fwww.figma.com%2Fdesign%2FQbyzyl7TkqaFQmP6zVwwXj%2FUI-UX-Project%3Fnode-id%3D34-2%26t%3DaZdMoc4s8Vpc7FbK-0" allowfullscreen loading="lazy" title="Figma Embed Dokumentasi Riset JasaRasa"></iframe>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. 02 DEFINE -->
+      <section id="define" class="max-w-[1240px] mx-auto px-gutter-md md:px-page-margin py-section border-t border-outline">
+        <div class="flex flex-col gap-gutter-xl">
+          <!-- Section Header -->
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-md">
+              <span class="font-headline text-display-lg-mobile md:text-display-lg text-primary tabular-nums leading-none">02</span>
+              <div class="flex flex-col gap-1">
+                <span class="font-label text-label-md text-slate uppercase tracking-wider">Define</span>
+                <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-cream">Merumuskan Masalah</h2>
+              </div>
+            </div>
+            <a href="https://www.figma.com/design/Qbyzyl7TkqaFQmP6zVwwXj/UI-UX-Project?node-id=34-2&t=aZdMoc4s8Vpc7FbK-0" target="_blank" rel="noopener" class="inline-flex items-center self-start md:self-auto gap-1.5 font-headline text-label-lg text-primary hover:underline">
+              <span>Lihat Semua Artefak Define di Figma</span>
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_outward</span>
+            </a>
+          </div>
+
+          <!-- 4 Real Artifact Image Cards with Lightbox Zoom -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-lg">
+            <figure onclick="openLightbox('assets/project1/Affinity Diagram.png', 'Affinity Diagram — Pengelompokan Temuan Riset')" class="bg-surface border border-outline rounded-xl overflow-hidden shadow-[0_8px_24px_rgba(14,30,29,0.06)] flex flex-col cursor-zoom-in hover:border-primary transition-colors">
+              <img src="assets/project1/Affinity Diagram.png" alt="Affinity Diagram" class="w-full h-44 object-cover bg-cream" loading="lazy" />
+              <figcaption class="p-gutter-md flex flex-col gap-1">
+                <span class="font-headline text-title-md text-on-surface">Affinity Mapping</span>
+                <span class="font-body text-body-sm text-slate">Pengelompokan temuan wawancara ke dalam klaster masalah autentikasi, pencarian, katalog UMKM, dan kontak.</span>
+              </figcaption>
+            </figure>
+
+            <figure onclick="openLightbox('assets/project0/User Persona.png', 'User Persona (Identitas Responden Disamarkan)')" class="bg-surface border border-outline rounded-xl overflow-hidden shadow-[0_8px_24px_rgba(14,30,29,0.06)] flex flex-col cursor-zoom-in hover:border-primary transition-colors">
+              <img src="assets/project0/User Persona.png" alt="User Persona" class="w-full h-44 object-cover bg-cream" loading="lazy" />
+              <figcaption class="p-gutter-md flex flex-col gap-1">
+                <span class="font-headline text-title-md text-on-surface">User Persona</span>
+                <span class="font-body text-body-sm text-slate">Profil kebutuhan &amp; frustrasi pengguna pencari UMKM serta pemilik usaha (nama responden disamarkan).</span>
+              </figcaption>
+            </figure>
+
+            <figure onclick="openLightbox('assets/project0/User Journey Map.png', 'Customer Journey Map')" class="bg-surface border border-outline rounded-xl overflow-hidden shadow-[0_8px_24px_rgba(14,30,29,0.06)] flex flex-col cursor-zoom-in hover:border-primary transition-colors">
+              <img src="assets/project0/User Journey Map.png" alt="Customer Journey Map" class="w-full h-44 object-cover bg-cream" loading="lazy" />
+              <figcaption class="p-gutter-md flex flex-col gap-1">
+                <span class="font-headline text-title-md text-on-surface">Customer Journey Map</span>
+                <span class="font-body text-body-sm text-slate">Pemetaan titik kesulitan dari mencari kategori usaha, mengecek detail toko, hingga menghubungi penjual.</span>
+              </figcaption>
+            </figure>
+
+            <figure onclick="openLightbox('assets/project1/Competitive Analysis.png', 'Competitor Analysis')" class="bg-surface border border-outline rounded-xl overflow-hidden shadow-[0_8px_24px_rgba(14,30,29,0.06)] flex flex-col cursor-zoom-in hover:border-primary transition-colors">
+              <img src="assets/project1/Competitive Analysis.png" alt="Competitor Analysis" class="w-full h-44 object-cover bg-cream" loading="lazy" />
+              <figcaption class="p-gutter-md flex flex-col gap-1">
+                <span class="font-headline text-title-md text-on-surface">Competitor Analysis</span>
+                <span class="font-body text-body-sm text-slate">Perbandingan kelengkapan info UMKM, kemudahan simpan Favorit, dan kesederhanaan fitur pesan.</span>
+              </figcaption>
+            </figure>
+          </div>
+
+          <!-- Problem Statement + How Might We List -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
+            <div class="lg:col-span-6 bg-mint text-on-mint rounded-xl p-gutter-xl flex flex-col justify-between gap-gutter-md">
+              <div class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-[24px]" aria-hidden="true">format_quote</span>
+                <span class="font-headline text-label-lg uppercase tracking-wider">Problem Statement</span>
+              </div>
+              <blockquote class="font-headline text-headline-sm text-on-mint text-pretty">
+                “Masyarakat lokal membutuhkan direktori UMKM yang bersih dan mudah dipahami untuk mencari usaha berdasarkan kategori, menyimpan toko ke Favorit, serta mengirim pesan langsung ke penjual—sementara pemilik UMKM membutuhkan halaman pengelolaan usaha yang praktis untuk mengunggah informasi tokonya.”
+              </blockquote>
+              <span class="font-body text-body-sm text-on-mint">Disarikan dari wawancara kualitatif 5 responden &amp; pemetaan masalah.</span>
+            </div>
+
+            <div class="lg:col-span-6 bg-surface border border-outline rounded-xl p-gutter-xl shadow-[0_8px_24px_rgba(14,30,29,0.06)] flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between">
+                <h3 class="font-headline text-title-lg text-on-surface">How Might We (HMW)</h3>
+                <button type="button" onclick="openLightbox('assets/project1/How Might We.png', 'How Might We (HMW)')" class="font-label text-label-sm text-primary hover:underline cursor-pointer">Lihat Gambar HMW</button>
+              </div>
+              <ul class="flex flex-col gap-gutter-md">
+                <li class="flex items-start gap-3">
+                  <span class="w-7 h-7 rounded-full bg-tint text-on-tint font-headline text-label-sm flex items-center justify-center shrink-0 tabular-nums">1</span>
+                  <p class="font-body text-body-md text-slate">Bagaimana kita menyederhanakan tampilan Beranda dan 4 kategori utama (Makanan, Minuman, Jasa, Kerajinan) agar mudah dijelajahi tanpa terasa padat?</p>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="w-7 h-7 rounded-full bg-tint text-on-tint font-headline text-label-sm flex items-center justify-center shrink-0 tabular-nums">2</span>
+                  <p class="font-body text-body-md text-slate">Bagaimana kita menyajikan informasi detail UMKM, fitur simpan Favorit, dan tombol kirim pesan ke penjual secara jelas dalam satu halaman?</p>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="w-7 h-7 rounded-full bg-tint text-on-tint font-headline text-label-sm flex items-center justify-center shrink-0 tabular-nums">3</span>
+                  <p class="font-body text-body-md text-slate">Bagaimana kita memudahkan pemilik usaha mengunggah profil toko, produk/layanan, dan membalas pesan pelanggan melalui Dashboard Penjual?</p>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Prioritas Masalah Row -->
+          <div class="flex flex-col gap-gutter-md">
+            <h3 class="font-headline text-title-lg text-on-cream">Prioritas Masalah</h3>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-md">
+              <div class="bg-surface border border-outline rounded-xl p-gutter-md flex flex-col justify-between gap-gutter-sm">
+                <div class="flex items-center justify-between">
+                  <span class="font-headline text-title-md text-primary tabular-nums">01</span>
+                  <span class="bg-tint text-on-tint px-2.5 py-1 rounded-full font-label text-label-sm">Prioritas Utama</span>
+                </div>
+                <p class="font-headline text-label-lg text-on-surface">Navigasi 4 kategori UMKM (Makanan, Minuman, Jasa, Kerajinan) &amp; pencarian cepat</p>
+              </div>
+              <div class="bg-surface border border-outline rounded-xl p-gutter-md flex flex-col justify-between gap-gutter-sm">
+                <div class="flex items-center justify-between">
+                  <span class="font-headline text-title-md text-primary tabular-nums">02</span>
+                  <span class="bg-tint text-on-tint px-2.5 py-1 rounded-full font-label text-label-sm">Prioritas Utama</span>
+                </div>
+                <p class="font-headline text-label-lg text-on-surface">Halaman detail UMKM informatif (deskripsi, harga, jam buka, lokasi &amp; kontak)</p>
+              </div>
+              <div class="bg-surface border border-outline rounded-xl p-gutter-md flex flex-col justify-between gap-gutter-sm">
+                <div class="flex items-center justify-between">
+                  <span class="font-headline text-title-md text-primary tabular-nums">03</span>
+                  <span class="bg-tint text-on-tint px-2.5 py-1 rounded-full font-label text-label-sm">High Impact</span>
+                </div>
+                <p class="font-headline text-label-lg text-on-surface">Fitur simpan ke daftar Favorit &amp; kirim pesan langsung ke penjual</p>
+              </div>
+              <div class="bg-surface border border-outline rounded-xl p-gutter-md flex flex-col justify-between gap-gutter-sm">
+                <div class="flex items-center justify-between">
+                  <span class="font-headline text-title-md text-primary tabular-nums">04</span>
+                  <span class="bg-tint text-on-tint px-2.5 py-1 rounded-full font-label text-label-sm">Dua Sisi Peran</span>
+                </div>
+                <p class="font-headline text-label-lg text-on-surface">Dashboard Pemilik Usaha untuk unggah &amp; edit informasi toko UMKM</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. 03 IDEATE -->
+      <section id="ideate" class="max-w-[1240px] mx-auto px-gutter-md md:px-page-margin py-section border-t border-outline">
+        <div class="flex flex-col gap-gutter-xl">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-md">
+              <span class="font-headline text-display-lg-mobile md:text-display-lg text-primary tabular-nums leading-none">03</span>
+              <div class="flex flex-col gap-1">
+                <span class="font-label text-label-md text-slate uppercase tracking-wider">Ideate</span>
+                <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-cream">Merancang Solusi</h2>
+              </div>
+            </div>
+            <p class="font-body text-body-md text-slate max-w-xl text-pretty">
+              Tahap eksplorasi ide solusi mulai dari brainstorming HMW, pemetaan matriks prioritas (Impact vs Effort), penyusunan Information Architecture, Flowchart, Wireflow, Wireframe, hingga UI Kit JasaRasa.
+            </p>
+          </div>
+
+          <!-- 6 Numbered Cards with Real Figma Links -->
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg">
+            <!-- 1. Brainstorming & Prioritization -->
+            <article class="bg-surface border border-outline rounded-xl p-gutter-lg shadow-[0_8px_24px_rgba(14,30,29,0.06)] flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="bg-cream rounded-md p-4 h-36 flex flex-col justify-between">
+                  <div class="flex items-center justify-between">
+                    <span class="font-headline text-title-md text-primary tabular-nums">01</span>
+                    <span class="bg-mint text-on-mint px-2.5 py-0.5 rounded-full font-label text-label-sm">Dot Voting &amp; Matrix</span>
+                  </div>
+                  <div class="grid grid-cols-3 gap-2">
+                    <div class="bg-mint rounded-sm p-2 text-center font-label text-label-sm text-on-mint">HMW #1 •••</div>
+                    <div class="bg-tint rounded-sm p-2 text-center font-label text-label-sm text-on-tint">HMW #2 •••</div>
+                    <div class="bg-orange-accent rounded-sm p-2 text-center font-label text-label-sm text-on-orange-accent">HMW #3 ••••</div>
+                  </div>
+                </div>
+                <h3 class="font-headline text-title-lg text-on-surface">Brainstorming &amp; Prioritas Ide</h3>
+                <p class="font-body text-body-sm text-slate">Eksplorasi ide berbasis HMW dan penentuan fitur prioritas menggunakan matriks Impact vs Effort serta dot voting.</p>
+              </div>
+              <a href="https://www.figma.com/design/VNkKpVNGmdZTonYwhFJcD0/Brainstorming?node-id=0-1&t=9ro3LOZ5LgeNosk5-1" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 font-headline text-label-lg text-primary hover:underline">
+                <span>Buka di Figma</span>
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_outward</span>
+              </a>
+            </article>
+
+            <!-- 2. Information Architecture -->
+            <article class="bg-surface border border-outline rounded-xl p-gutter-lg shadow-[0_8px_24px_rgba(14,30,29,0.06)] flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="bg-cream rounded-md p-4 h-36 flex flex-col justify-between">
+                  <div class="flex items-center justify-between">
+                    <span class="font-headline text-title-md text-primary tabular-nums">02</span>
+                    <span class="bg-tint text-on-tint px-2.5 py-0.5 rounded-full font-label text-label-sm">Struktur Menu</span>
+                  </div>
+                  <div class="flex items-center justify-between gap-1 text-on-surface">
+                    <span class="bg-surface border border-outline px-2 py-1 rounded-sm font-label text-label-sm">Beranda</span>
+                    <span class="material-symbols-outlined text-primary text-[16px]" aria-hidden="true">account_tree</span>
+                    <span class="bg-surface border border-outline px-2 py-1 rounded-sm font-label text-label-sm">Kategori</span>
+                    <span class="material-symbols-outlined text-primary text-[16px]" aria-hidden="true">account_tree</span>
+                    <span class="bg-mint text-on-mint px-2 py-1 rounded-sm font-label text-label-sm">Dashboard</span>
+                  </div>
+                </div>
+                <h3 class="font-headline text-title-lg text-on-surface">Information Architecture</h3>
+                <p class="font-body text-body-sm text-slate">Susunan hierarki halaman untuk dua peran pengguna: Pencari UMKM (Beranda, Cari, Favorit, Pesan) &amp; Pemilik Usaha.</p>
+              </div>
+              <a href="https://www.figma.com/design/WfTMKqWHYGCwysdNkdHEnY/INFORMATION-ARCHITECTURE?node-id=0-1&t=kse7saVk6bUxDIcx-1" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 font-headline text-label-lg text-primary hover:underline">
+                <span>Buka di Figma</span>
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_outward</span>
+              </a>
+            </article>
+
+            <!-- 3. Flowchart & Wireflow -->
+            <article class="bg-surface border border-outline rounded-xl p-gutter-lg shadow-[0_8px_24px_rgba(14,30,29,0.06)] flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="bg-cream rounded-md p-4 h-36 flex flex-col justify-between">
+                  <div class="flex items-center justify-between">
+                    <span class="font-headline text-title-md text-primary tabular-nums">03</span>
+                    <span class="bg-tint text-on-tint px-2.5 py-0.5 rounded-full font-label text-label-sm">Alur Layar</span>
+                  </div>
+                  <div class="flex items-center justify-center gap-3">
+                    <div class="w-10 h-14 bg-surface border border-outline rounded-sm p-1 flex flex-col gap-1">
+                      <div class="h-2 bg-mint rounded-sm"></div>
+                      <div class="h-2 bg-tint rounded-sm"></div>
+                    </div>
+                    <span class="material-symbols-outlined text-primary text-[18px]" aria-hidden="true">trending_flat</span>
+                    <div class="w-10 h-14 bg-surface border border-outline rounded-sm p-1 flex flex-col gap-1">
+                      <div class="h-4 bg-tint rounded-sm"></div>
+                      <div class="h-2 bg-primary rounded-sm"></div>
+                    </div>
+                    <span class="material-symbols-outlined text-primary text-[18px]" aria-hidden="true">trending_flat</span>
+                    <div class="w-10 h-14 bg-surface border border-outline rounded-sm p-1 flex flex-col gap-1">
+                      <div class="h-3 bg-mint rounded-sm"></div>
+                      <div class="h-3 bg-tint rounded-sm"></div>
+                    </div>
+                  </div>
+                </div>
+                <h3 class="font-headline text-title-lg text-on-surface">Flowchart &amp; Wireflow</h3>
+                <p class="font-body text-body-sm text-slate">Pemetaan koneksi antar layar lo-fi dari pilih peran, telusur kategori, simpan favorit, hingga kirim pesan.</p>
+              </div>
+              <a href="https://www.figma.com/design/3MpseLw0TQwKTqsczPQo3B/Flowchart--wireframe--wireflow?node-id=0-1&p=f&t=iCxOI81tsSutKYXj-0" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 font-headline text-label-lg text-primary hover:underline">
+                <span>Buka di Figma</span>
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_outward</span>
+              </a>
+            </article>
+
+            <!-- 4. Wireframe -->
+            <article class="bg-surface border border-outline rounded-xl p-gutter-lg shadow-[0_8px_24px_rgba(14,30,29,0.06)] flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="bg-cream rounded-md p-4 h-36 flex flex-col justify-between">
+                  <div class="flex items-center justify-between">
+                    <span class="font-headline text-title-md text-primary tabular-nums">04</span>
+                    <span class="bg-tint text-on-tint px-2.5 py-0.5 rounded-full font-label text-label-sm">Low-Fidelity</span>
+                  </div>
+                  <div class="flex items-center gap-3">
+                    <div class="w-16 h-16 bg-surface border border-outline rounded-sm p-1.5 flex flex-col gap-1">
+                      <div class="h-3 bg-outline rounded-sm"></div>
+                      <div class="grid grid-cols-2 gap-1 flex-1">
+                        <div class="bg-tint rounded-sm"></div>
+                        <div class="bg-tint rounded-sm"></div>
+                      </div>
+                    </div>
+                    <div class="flex-1 flex flex-col gap-1.5">
+                      <div class="h-2.5 bg-outline rounded-full w-3/4"></div>
+                      <div class="h-2.5 bg-outline rounded-full w-full"></div>
+                      <div class="h-2.5 bg-outline rounded-full w-2/3"></div>
+                    </div>
+                  </div>
+                </div>
+                <h3 class="font-headline text-title-lg text-on-surface">Wireframe</h3>
+                <p class="font-body text-body-sm text-slate">Rancangan tata letak awal berfokus pada kejelasan kartu informasi UMKM, ikon Favorit, dan tombol pesan.</p>
+              </div>
+              <a href="https://www.figma.com/design/3MpseLw0TQwKTqsczPQo3B/Flowchart--wireframe--wireflow?node-id=0-1&p=f&t=iCxOI81tsSutKYXj-0" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 font-headline text-label-lg text-primary hover:underline">
+                <span>Buka di Figma</span>
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_outward</span>
+              </a>
+            </article>
+
+            <!-- 5. UI Kit -->
+            <article class="bg-surface border border-outline rounded-xl p-gutter-lg shadow-[0_8px_24px_rgba(14,30,29,0.06)] flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="bg-cream rounded-md p-4 h-36 flex flex-col justify-between">
+                  <div class="flex items-center justify-between">
+                    <span class="font-headline text-title-md text-primary tabular-nums">05</span>
+                    <span class="bg-tint text-on-tint px-2.5 py-0.5 rounded-full font-label text-label-sm">28 Token Warna</span>
+                  </div>
+                  <div class="flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-1.5">
+                      <span class="w-6 h-6 rounded-full bg-primary border border-outline" title="#247C78"></span>
+                      <span class="w-6 h-6 rounded-full bg-mint border border-outline" title="#CEE6DA"></span>
+                      <span class="w-6 h-6 rounded-full bg-orange-accent border border-outline" title="#F38A08"></span>
+                      <span class="w-6 h-6 rounded-full bg-cream border border-outline" title="#FFF8EE"></span>
+                    </div>
+                    <span class="bg-tint text-on-tint px-3 py-1 rounded-full font-headline text-label-sm">Komponen</span>
+                  </div>
+                </div>
+                <h3 class="font-headline text-title-lg text-on-surface">UI Kit JasaRasa</h3>
+                <p class="font-body text-body-sm text-slate">Sistem warna terpadu yang selaras 100% dengan prototipe, tipografi, tombol, input, kartu usaha, dan katalog ikon.</p>
+              </div>
+              <a href="https://www.figma.com/design/2uHBCbRBqHh7LMd5cZi6yK/UI-Kit?node-id=96-1852&t=R2DmIsZHrFoPJKD8-0" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 font-headline text-label-lg text-primary hover:underline">
+                <span>Buka di Figma</span>
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_outward</span>
+              </a>
+            </article>
+
+            <!-- 6. Logo & High Fidelity -->
+            <article class="bg-surface border border-outline rounded-xl p-gutter-lg shadow-[0_8px_24px_rgba(14,30,29,0.06)] flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-sm">
+                <div class="bg-cream rounded-md p-4 h-36 flex flex-col justify-between">
+                  <div class="flex items-center justify-between">
+                    <span class="font-headline text-title-md text-primary tabular-nums">06</span>
+                    <span class="bg-mint text-on-mint px-2.5 py-0.5 rounded-full font-label text-label-sm tabular-nums">40 Layar</span>
+                  </div>
+                  <div class="flex items-center gap-3">
+                    <img src="assets/logo-jasarasa.png" alt="Logo JasaRasa" class="w-10 h-10 rounded-md object-contain bg-surface p-1 border border-outline" />
+                    <div class="flex flex-col">
+                      <span class="font-headline text-title-md text-on-cream">JasaRasa</span>
+                      <span class="font-body text-label-sm text-slate">Pin lokasi + mangkuk + tangan</span>
+                    </div>
+                  </div>
+                </div>
+                <h3 class="font-headline text-title-lg text-on-surface">Prototipe</h3>
+                <p class="font-body text-body-sm text-slate">Identitas visual JasaRasa lengkap dengan 40 layar terurut (`01` s/d `40`) untuk pencari UMKM dan pemilik usaha.</p>
+              </div>
+              <a href="https://www.figma.com/design/R9MGj79TvccbE0nyXEElwR/Untitled?node-id=0-1&p=f&t=SWtdkbeSW4hSCIa4-0" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 font-headline text-label-lg text-primary hover:underline">
+                <span>Buka di Figma</span>
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_outward</span>
+              </a>
+            </article>
+          </div>
+
+          <!-- Interactive Tabbed Figma Embeds for Ideate (Link 1, Link 2, Link 3) -->
+          <div class="bg-surface border border-outline rounded-xl p-gutter-lg shadow-[0_8px_24px_rgba(14,30,29,0.06)] flex flex-col gap-gutter-md">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-gutter-md">
+              <div>
+                <h3 class="font-headline text-title-lg text-on-surface">Preview Langsung Dokumen Figma (Ideate &amp; Sistem Desain)</h3>
+                <p class="font-body text-body-sm text-slate">Pilih tab di bawah untuk meninjau Flowchart/Wireframe, Information Architecture, atau UI Kit langsung di halaman ini.</p>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <button type="button" onclick="switchIdeateEmbed(0)" id="ideate-tab-0" class="px-4 py-2 rounded-full font-headline text-label-md bg-primary text-on-primary cursor-pointer transition-colors">1. Wireframe &amp; Wireflow</button>
+                <button type="button" onclick="switchIdeateEmbed(1)" id="ideate-tab-1" class="px-4 py-2 rounded-full font-headline text-label-md bg-tint text-on-tint hover:bg-mint cursor-pointer transition-colors">2. Information Architecture</button>
+                <button type="button" onclick="switchIdeateEmbed(2)" id="ideate-tab-2" class="px-4 py-2 rounded-full font-headline text-label-md bg-tint text-on-tint hover:bg-mint cursor-pointer transition-colors">3. UI Kit JasaRasa</button>
+              </div>
+            </div>
+            <iframe id="ideate-embed-frame" class="w-full h-[460px] rounded-lg border border-outline bg-cream" src="https://www.figma.com/embed?embed_host=share&url=https%3A%2F%2Fwww.figma.com%2Fdesign%2F3MpseLw0TQwKTqsczPQo3B%2FFlowchart--wireframe--wireflow%3Fnode-id%3D0-1%26p%3Df%26t%3DiCxOI81tsSutKYXj-0" allowfullscreen loading="lazy" title="Figma Embed Ideate"></iframe>
+            <div class="flex justify-end">
+              <a id="ideate-embed-link" href="https://www.figma.com/design/3MpseLw0TQwKTqsczPQo3B/Flowchart--wireframe--wireflow?node-id=0-1&p=f&t=iCxOI81tsSutKYXj-0" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 font-headline text-label-lg text-primary hover:underline">
+                <span>Buka Dokumen Ini di Tab Baru Figma</span>
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">open_in_new</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. 04 PROTOTYPE -->
+      <section id="prototype" class="max-w-[1240px] mx-auto px-gutter-md md:px-page-margin py-section border-t border-outline">
+        <div class="flex flex-col gap-gutter-xl">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md">
+            <div class="flex items-center gap-gutter-md">
+              <span class="font-headline text-display-lg-mobile md:text-display-lg text-primary tabular-nums leading-none">04</span>
+              <div class="flex flex-col gap-1">
+                <span class="font-label text-label-md text-slate uppercase tracking-wider">Prototype</span>
+                <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-cream">Prototipe Interaktif</h2>
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <button type="button" onclick="setProtoStep(0)" class="inline-flex items-center gap-gutter-sm bg-primary text-on-primary font-headline text-label-lg px-gutter-lg py-3 rounded-full shadow-sm hover:opacity-90 transition-colors duration-state-change cursor-pointer">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">restart_alt</span>
+                <span>Ulangi dari Awal</span>
+              </button>
+              <a href="https://www.figma.com/design/R9MGj79TvccbE0nyXEElwR/Untitled?node-id=0-1&p=f&t=SWtdkbeSW4hSCIa4-0" target="_blank" rel="noopener" class="inline-flex items-center gap-gutter-sm bg-tint text-on-tint border border-outline font-headline text-label-lg px-gutter-lg py-3 rounded-full hover:bg-mint transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">open_in_new</span>
+                <span>Buka Prototipe di Figma</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Interactive Phone Simulator with Real High-Fidelity Screens -->
+          <div class="bg-surface border border-outline rounded-xl p-gutter-lg md:p-gutter-xl shadow-[0_8px_24px_rgba(14,30,29,0.06)] grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+            <!-- Phone Frame -->
+            <div class="lg:col-span-5 flex justify-center">
+              <div class="w-[310px] bg-on-cream rounded-xl p-3 shadow-[0_18px_36px_rgba(14,30,29,0.16)]">
+                <div class="bg-surface rounded-lg overflow-hidden flex flex-col justify-between">
+                  <!-- Top bar -->
+                  <div class="px-4 pt-2.5 pb-1.5 bg-cream border-b border-outline flex items-center justify-between text-on-cream">
+                    <span class="font-label text-label-sm tabular-nums">JasaRasa</span>
+                    <span id="proto-step-label" class="font-headline text-label-sm text-primary">01 / 09 · Splash</span>
+                  </div>
+
+                  <!-- Dynamic Real Figma Screen Image -->
+                  <div id="proto-screen-body" class="bg-surface flex items-center justify-center min-h-[500px]">
+                    <!-- Populated by JS -->
+                  </div>
+
+                  <!-- Prototype Step Controls inside Phone -->
+                  <div class="bg-cream border-t border-outline px-4 py-2.5 flex items-center justify-between">
+                    <button type="button" onclick="prevProtoStep()" class="inline-flex items-center gap-1 font-headline text-label-sm text-slate hover:text-primary cursor-pointer">
+                      <span class="material-symbols-outlined text-[16px]" aria-hidden="true">chevron_left</span>
+                      <span>Sebelumnya</span>
+                    </button>
+                    <button type="button" onclick="nextProtoStep()" class="inline-flex items-center gap-1 bg-primary text-on-primary px-3 py-1.5 rounded-full font-headline text-label-sm cursor-pointer">
+                      <span>Lanjut</span>
+                      <span class="material-symbols-outlined text-[16px]" aria-hidden="true">chevron_right</span>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Scenario Info & Interactive Step Picker -->
+            <div class="lg:col-span-7 flex flex-col gap-gutter-md">
+              <span class="inline-flex items-center self-start bg-mint text-on-mint px-3 py-1 rounded-full font-label text-label-sm">Skenario Utama &amp; Keputusan Desain</span>
+              <h3 class="font-headline text-headline-md text-on-surface">Menelusuri Kategori UMKM, Menyimpan Favorit &amp; Mengirim Pesan ke Penjual</h3>
+              <p class="font-body text-body-md text-slate text-pretty">
+                Klik tombol layar di bawah atau tombol <strong>Lanjut</strong> pada ponsel untuk melihat urutan layar asli prototipe JasaRasa (klik gambar layar untuk memperbesar).
+              </p>
+
+              <!-- 9 Sequential Screen Pills -->
+              <div class="flex flex-wrap gap-2" id="proto-pill-bar"></div>
+
+              <!-- Design Rationale Box -->
+              <div class="bg-cream border border-outline rounded-xl p-gutter-md flex flex-col gap-1.5">
+                <span class="font-headline text-label-lg text-primary">Alasan Keputusan Desain:</span>
+                <p class="font-body text-body-sm text-on-cream text-pretty">
+                  4 kategori utama (<strong>Makanan, Minuman, Jasa, Kerajinan</strong>) ditempatkan langsung di bawah kolom pencarian Beranda agar pengguna dapat menemukan UMKM dalam maksimal 2–3 ketukan. Karena aplikasi berfokus sebagai direktori informasi lokal, halaman detail menonjolkan ikon <strong>Favorit</strong> dan tombol <strong>Kirim Pesan</strong> agar komunikasi ke penjual berlangsung cepat, dilengkapi <strong>Dashboard Pemilik Usaha</strong> untuk mengunggah informasi toko.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Figma Embed: Desain Prototipe Lengkap -->
+          <div class="bg-surface border border-outline rounded-xl p-gutter-lg shadow-[0_8px_24px_rgba(14,30,29,0.06)] flex flex-col gap-gutter-md">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm">
+              <div>
+                <h3 class="font-headline text-title-lg text-on-surface">Kanvas Figma Prototipe JasaRasa (40 Layar Terurut)</h3>
+                <p class="font-body text-body-sm text-slate">Tampilan langsung seluruh alur layar Pencari UMKM dan Pemilik Usaha di Figma.</p>
+              </div>
+              <a href="https://www.figma.com/design/R9MGj79TvccbE0nyXEElwR/Untitled?node-id=0-1&p=f&t=SWtdkbeSW4hSCIa4-0" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 bg-primary text-on-primary font-headline text-label-lg px-gutter-lg py-2.5 rounded-full hover:opacity-90 transition-colors shrink-0">
+                <span>Buka di Figma</span>
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">open_in_new</span>
+              </a>
+            </div>
+            <iframe class="w-full h-[460px] rounded-lg border border-outline bg-cream" src="https://www.figma.com/embed?embed_host=share&url=https%3A%2F%2Fwww.figma.com%2Fdesign%2FR9MGj79TvccbE0nyXEElwR%2FUntitled%3Fnode-id%3D0-1%26p%3Df%26t%3DSWtdkbeSW4hSCIa4-0" allowfullscreen loading="lazy" title="Figma Embed Prototipe JasaRasa"></iframe>
+          </div>
+        </div>
+      </section>
+
+      <!-- 9. 05 TEST -->
+      <section id="test" class="max-w-[1240px] mx-auto px-gutter-md md:px-page-margin py-section border-t border-outline">
+        <div class="flex flex-col gap-gutter-xl">
+          <div class="flex items-center gap-gutter-md">
+            <span class="font-headline text-display-lg-mobile md:text-display-lg text-primary tabular-nums leading-none">05</span>
+            <div class="flex flex-col gap-1">
+              <span class="font-label text-label-md text-slate uppercase tracking-wider">Test</span>
+              <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-cream">Menguji Desain (Usability Testing &amp; SUS)</h2>
+            </div>
+          </div>
+
+          <!-- Top Grid: Real Testing Photos + Tester Info (Left) & Method + SUS Score (Right) -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
+            <!-- Left: 2 Real Testing Photos + Ervindy Anjuni N. -->
+            <article class="lg:col-span-6 bg-surface border border-outline rounded-xl p-gutter-md shadow-[0_8px_24px_rgba(14,30,29,0.06)] flex flex-col justify-between gap-gutter-md">
+              <div class="grid grid-cols-2 gap-3">
+                <img src="assets/tester/WhatsApp Image 2026-12-12 at 18.48.14.jpeg" alt="Dokumentasi Pengujian 1" onclick="openLightbox('assets/tester/WhatsApp Image 2026-12-12 at 18.48.14.jpeg', 'Dokumentasi Usability Testing JasaRasa')" class="w-full h-72 object-cover rounded-lg border border-outline cursor-zoom-in" />
+                <img src="assets/tester/WhatsApp Image 2026-12-12 at 18.48.14 (1).jpeg" alt="Dokumentasi Pengujian 2" onclick="openLightbox('assets/tester/WhatsApp Image 2026-12-12 at 18.48.14 (1).jpeg', 'Sesi Pengujian Prototipe JasaRasa')" class="w-full h-72 object-cover rounded-lg border border-outline cursor-zoom-in" />
+              </div>
+              <div class="bg-cream rounded-lg p-gutter-md flex flex-col gap-1">
+                <div class="flex items-center justify-between flex-wrap gap-2">
+                  <span class="font-headline text-title-lg text-on-surface">Ervindy Anjuni N.</span>
+                  <span class="bg-mint text-on-mint px-3 py-0.5 rounded-full font-label text-label-sm">20 th | Mahasiswi</span>
+                </div>
+                <p class="font-body text-body-sm text-slate italic">“Belum pernah menggunakan aplikasi promosi UMKM”</p>
+              </div>
+            </article>
+
+            <!-- Right: Metode Testing & SUS Score -->
+            <div class="lg:col-span-6 flex flex-col gap-gutter-lg justify-between">
+              <article class="bg-surface border border-outline rounded-xl p-gutter-lg shadow-[0_8px_24px_rgba(14,30,29,0.06)] flex flex-col gap-gutter-md">
+                <h3 class="font-headline text-title-lg text-on-surface">Metode Testing</h3>
+                <dl class="grid grid-cols-2 gap-gutter-sm font-body text-body-sm">
+                  <div class="bg-cream rounded-md p-3">
+                    <dt class="font-label text-label-sm text-slate">Metode</dt>
+                    <dd class="font-headline text-label-lg text-on-cream">Qualitative Testing</dd>
+                  </div>
+                  <div class="bg-cream rounded-md p-3">
+                    <dt class="font-label text-label-sm text-slate">Teknik</dt>
+                    <dd class="font-headline text-label-lg text-on-cream">Task-based + Wawancara</dd>
+                  </div>
+                  <div class="bg-cream rounded-md p-3">
+                    <dt class="font-label text-label-sm text-slate">Jumlah Responden</dt>
+                    <dd class="font-headline text-label-lg text-on-cream tabular-nums">1 Orang</dd>
+                  </div>
+                  <div class="bg-mint rounded-md p-3">
+                    <dt class="font-label text-label-sm text-on-mint">Status</dt>
+                    <dd class="font-headline text-label-lg text-on-mint">Selesai Diuji</dd>
+                  </div>
+                </dl>
+              </article>
+
+              <!-- SUS Score Card -->
+              <article class="bg-primary text-on-primary rounded-xl p-gutter-lg shadow-[0_8px_24px_rgba(14,30,29,0.08)] flex flex-col gap-2">
+                <div class="flex items-center justify-between">
+                  <span class="font-label text-label-md uppercase tracking-wider opacity-90">System Usability Scale (SUS)</span>
+                  <span class="bg-surface text-primary px-3 py-1 rounded-full font-headline text-label-sm">Grade A · Excellent</span>
+                </div>
+                <div class="font-headline text-display-md tabular-nums">82,5</div>
+                <p class="font-body text-body-sm opacity-95">
+                  Skor SUS berada jauh di atas acuan rata-rata standar (68), menunjukkan antarmuka JasaRasa mudah dipahami bahkan oleh pengguna yang belum pernah memakai aplikasi promosi UMKM.
+                </p>
+              </article>
+            </div>
+          </div>
+
+          <!-- Results Table -->
+          <div class="bg-surface border border-outline rounded-xl overflow-hidden shadow-[0_8px_24px_rgba(14,30,29,0.06)]">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead class="bg-tint text-on-tint border-b border-outline">
+                  <tr>
+                    <th scope="col" class="px-gutter-lg py-gutter-md font-headline text-label-lg">Skenario Tugas (Task)</th>
+                    <th scope="col" class="px-gutter-lg py-gutter-md font-headline text-label-lg">Catatan Observasi</th>
+                    <th scope="col" class="px-gutter-lg py-gutter-md font-headline text-label-lg">Status</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-outline">
+                  <tr>
+                    <td class="px-gutter-lg py-gutter-md font-body text-body-md text-on-surface">1. Masuk / Daftar akun hingga masuk ke Beranda</td>
+                    <td class="px-gutter-lg py-gutter-md font-body text-body-sm text-slate">Responden memahami pilihan peran dan alur input login dengan cepat tanpa bantuan.</td>
+                    <td class="px-gutter-lg py-gutter-md">
+                      <span class="inline-flex items-center bg-mint text-on-mint px-3 py-1 rounded-full font-label text-label-sm">Berhasil</span>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="px-gutter-lg py-gutter-md font-body text-body-md text-on-surface">2. Mencari dan melihat kategori UMKM (Makanan / Minuman / Kerajinan)</td>
+                    <td class="px-gutter-lg py-gutter-md font-body text-body-sm text-slate">Kategori di Beranda mudah dikenali dan halaman detail UMKM terbaca jelas.</td>
+                    <td class="px-gutter-lg py-gutter-md">
+                      <span class="inline-flex items-center bg-mint text-on-mint px-3 py-1 rounded-full font-label text-label-sm">Berhasil</span>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="px-gutter-lg py-gutter-md font-body text-body-md text-on-surface">3. Menyimpan usaha ke Favorit &amp; mengirim pesan ke penjual</td>
+                    <td class="px-gutter-lg py-gutter-md font-body text-body-sm text-slate">Berhasil mengirim pesan, namun sempat ragu apakah ketukan ikon hati sudah langsung tersimpan ke daftar Favorit.</td>
+                    <td class="px-gutter-lg py-gutter-md">
+                      <span class="inline-flex items-center bg-orange-accent text-on-orange-accent px-3 py-1 rounded-full font-label text-label-sm">Catatan Revisi</span>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="px-gutter-lg py-gutter-md font-body text-body-md text-on-surface">4. Mengecek halaman Profil / Dashboard Pemilik Usaha</td>
+                    <td class="px-gutter-lg py-gutter-md font-body text-body-sm text-slate">Alur tambah/kelola informasi toko UMKM dapat diikuti dengan jelas.</td>
+                    <td class="px-gutter-lg py-gutter-md">
+                      <span class="inline-flex items-center bg-mint text-on-mint px-3 py-1 rounded-full font-label text-label-sm">Berhasil</span>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- Feedback Pengguna: 2 Quote Cards -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+            <blockquote class="bg-surface border border-outline rounded-xl p-gutter-lg shadow-[0_8px_24px_rgba(14,30,29,0.06)] flex flex-col gap-gutter-sm">
+              <div class="flex items-center gap-2 text-primary">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">chat</span>
+                <span class="font-headline text-label-lg">Q1: Kemudahan Menemukan Informasi UMKM</span>
+              </div>
+              <p class="font-body text-body-md text-on-surface text-pretty">
+                “Cukup mudah untuk menemukan kategori Makanan, Minuman, Jasa, dan Kerajinan karena langsung tampil rapi di Beranda, serta fitur kirim pesan ke penjualnya sangat jelas.”
+              </p>
+            </blockquote>
+            <blockquote class="bg-surface border border-outline rounded-xl p-gutter-lg shadow-[0_8px_24px_rgba(14,30,29,0.06)] flex flex-col gap-gutter-sm">
+              <div class="flex items-center gap-2 text-primary">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">lightbulb</span>
+                <span class="font-headline text-label-lg">Q2: Bagian yang Perlu Diperjelas</span>
+              </div>
+              <p class="font-body text-body-md text-on-surface text-pretty">
+                “Saat menekan ikon hati sempat ragu apakah sudah masuk ke Favorit, dan di daftar pencarian usaha akan lebih cepat jika ada chip filter langsung.”
+              </p>
+            </blockquote>
+          </div>
+        </div>
+      </section>
+
+      <!-- 10. 06 REFLEKSI & HASIL AKHIR -->
+      <section id="refleksi" class="max-w-[1240px] mx-auto px-gutter-md md:px-page-margin py-section border-t border-outline">
+        <div class="flex flex-col gap-gutter-xl">
+          <div class="flex items-center gap-gutter-md">
+            <span class="font-headline text-display-lg-mobile md:text-display-lg text-primary tabular-nums leading-none">06</span>
+            <div class="flex flex-col gap-1">
+              <span class="font-label text-label-md text-slate uppercase tracking-wider">Refleksi &amp; Hasil Akhir</span>
+              <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-on-cream">Revisi Desain, Pembelajaran &amp; Pengembangan</h2>
+            </div>
+          </div>
+
+          <!-- Before / After Side by Side -->
+          <div class="bg-surface border border-outline rounded-xl p-gutter-lg md:p-gutter-xl shadow-[0_8px_24px_rgba(14,30,29,0.06)] flex flex-col gap-gutter-lg">
+            <div class="flex flex-col gap-1">
+              <h3 class="font-headline text-headline-sm text-on-surface">Perbandingan Sebelum &amp; Sesudah Revisi (Berdasarkan Temuan Pengujian)</h3>
+              <p class="font-body text-body-md text-slate">
+                Menjawab masukan pengujian pada Tugas 3, kami mempertegas indikator visual saat usaha disimpan ke <strong>Favorit</strong>, merapikan konsistensi warna pada <strong>UI Kit JasaRasa</strong>, serta menambahkan akses filter cepat pada daftar pencarian UMKM.
+              </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+              <!-- Before -->
+              <div class="bg-cream rounded-xl p-gutter-lg flex flex-col justify-between gap-gutter-md border border-outline">
+                <div class="flex items-center justify-between">
+                  <span class="bg-surface border border-outline px-3 py-1 rounded-full font-headline text-label-md text-slate">Sebelum Revisi (Before)</span>
+                </div>
+                <ul class="flex flex-col gap-2 font-body text-body-sm text-slate">
+                  <li>• Ikon hati Favorit kurang memberikan umpan balik status aktif yang kontras saat diketuk.</li>
+                  <li>• Daftar pencarian UMKM belum menampilkan chip filter cepat di bawah kolom cari.</li>
+                  <li>• Beberapa warna pada layar prototipe belum terdokumentasi seragam di dalam UI Kit.</li>
+                </ul>
+              </div>
+
+              <!-- After -->
+              <div class="bg-mint rounded-xl p-gutter-lg flex flex-col justify-between gap-gutter-md border border-primary/20">
+                <div class="flex items-center justify-between">
+                  <span class="bg-surface text-on-mint px-3 py-1 rounded-full font-headline text-label-md">Sesudah Revisi (After &amp; Usulan Perbaikan)</span>
+                </div>
+                <ul class="flex flex-col gap-2 font-body text-body-sm text-on-mint">
+                  <li>• Status aktif Favorit dipertegas dengan warna merah kontras dan halaman <strong>Favorit</strong> khusus yang mudah diakses dari navigasi.</li>
+                  <li>• Penambahan usulan chip filter cepat (Kategori &amp; Lokasi Terdekat) langsung di halaman pencarian.</li>
+                  <li>• Seluruh 28 token warna unik prototipe telah disatukan dan diseragamkan di dalam <strong>UI Kit JasaRasa</strong> tanpa duplikat.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Kesimpulan & Improvement List -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
+            <article class="lg:col-span-6 bg-mint text-on-mint rounded-xl p-gutter-xl flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-sm">
+                <h3 class="font-headline text-headline-sm text-on-mint">Ringkasan &amp; Pelajaran yang Diperoleh</h3>
+                <p class="font-body text-body-md text-on-mint text-pretty">
+                  Melalui 5 tahapan Design Thinking, perancangan <strong>JasaRasa</strong> membuktikan bahwa pengguna direktori UMKM lokal lebih mengutamakan kejelasan informasi toko (alamat, jam buka, harga, kategori) dibandingkan fitur transaksi yang berlapis-lapis. Keputusan desain yang berubah setelah pengujian—yakni memperjelas umpan balik fitur Favorit dan penyaringan usaha—menunjukkan pentingnya menguji asumsi desain langsung kepada pengguna baru.
+                </p>
+              </div>
+              <span class="font-headline text-label-lg text-on-mint">JasaRasa — Rasa lokal. Jasa andalan.</span>
+            </article>
+
+            <article class="lg:col-span-6 bg-surface border border-outline rounded-xl p-gutter-xl shadow-[0_8px_24px_rgba(14,30,29,0.06)] flex flex-col gap-gutter-md">
+              <h3 class="font-headline text-headline-sm text-on-surface">Aspek yang Masih Dapat Dikembangkan</h3>
+              <ul class="flex flex-col gap-gutter-sm font-body text-body-md text-slate">
+                <li class="flex items-start gap-2.5">
+                  <span class="material-symbols-outlined text-primary text-[20px] mt-0.5" aria-hidden="true">arrow_right_alt</span>
+                  <span>Menambahkan integrasi peta lokasi UMKM (Google Maps) untuk melihat titik alamat toko secara langsung.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="material-symbols-outlined text-primary text-[20px] mt-0.5" aria-hidden="true">arrow_right_alt</span>
+                  <span>Menyediakan lencana verifikasi profil UMKM untuk meningkatkan kepercayaan warga terhadap penyedia jasa dan kuliner lokal.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="material-symbols-outlined text-primary text-[20px] mt-0.5" aria-hidden="true">arrow_right_alt</span>
+                  <span>Mengembangkan tema Mode Gelap (Dark Mode) serta pengaturan ukuran teks agar semakin ramah bagi pelaku UMKM lintas usia.</span>
+                </li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- 11. FOOTER CREATOR CARD -->
+    <footer id="creator" class="border-t border-outline bg-surface">
+      <div class="max-w-[1240px] mx-auto px-gutter-md md:px-page-margin py-gutter-xl flex flex-col md:flex-row items-center justify-between gap-gutter-lg">
+        <div class="flex items-center gap-gutter-lg">
+          <img src="assets/foto-profil.jpg" alt="Nadya Nur Kamila" onclick="openLightbox('assets/foto-profil.jpg', 'Nadya Nur Kamila')" class="w-24 h-24 md:w-28 md:h-28 rounded-full object-cover border-2 border-mint shrink-0 cursor-zoom-in shadow-md" />
+          <div class="flex flex-col gap-0.5">
+            <span class="font-headline text-headline-sm text-on-surface">Nadya Nur Kamila</span>
+            <span class="font-body text-body-md text-slate">254311033 · UI/UX JasaRasa</span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <a href="https://www.instagram.com/nadyaayrl?knvt=MWRhZGgweXVqYXBtbw==" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram" class="w-12 h-12 rounded-full bg-tint text-on-tint flex items-center justify-center hover:bg-mint transition-colors duration-state-change">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+            </svg>
+          </a>
+          <a href="https://www.linkedin.com/in/nadya-nur-kamila-4a4806384?utm_source=share_via&utm_content=profile&utm_medium=member_ios" target="_blank" rel="noopener" aria-label="LinkedIn" title="LinkedIn" class="w-12 h-12 rounded-full bg-tint text-on-tint flex items-center justify-center hover:bg-mint transition-colors duration-state-change">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+              <rect x="2" y="9" width="4" height="12"></rect>
+              <circle cx="4" cy="4" r="2"></circle>
+            </svg>
+          </a>
+          <a href="https://github.com/nanayaaa" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub" class="w-12 h-12 rounded-full bg-tint text-on-tint flex items-center justify-center hover:bg-mint transition-colors duration-state-change">
+            <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <!-- LIGHTBOX MODAL -->
+  <div id="lightbox" onclick="closeLightbox()" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-4 backdrop-blur-sm">
+    <button type="button" onclick="closeLightbox()" class="fixed top-5 right-6 w-10 h-10 rounded-full bg-surface text-on-surface font-headline text-title-lg flex items-center justify-center shadow-lg cursor-pointer" aria-label="Tutup pratinjau">×</button>
+    <div class="flex flex-col items-center gap-3 max-w-5xl max-h-[90vh]" onclick="event.stopPropagation()">
+      <img id="lightbox-img" src="" alt="Preview Artefak" class="max-w-[92vw] max-h-[82vh] rounded-xl object-contain bg-surface shadow-2xl" />
+      <span id="lightbox-caption" class="font-headline text-label-lg text-white bg-black/50 px-4 py-1.5 rounded-full"></span>
+    </div>
+  </div>
+
+  <!-- INTERACTIVE SCRIPTS -->
+  <script>
+    // 1. Lightbox
+    function openLightbox(src, caption) {
+      const modal = document.getElementById('lightbox');
+      document.getElementById('lightbox-img').src = src;
+      document.getElementById('lightbox-caption').textContent = caption || '';
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+    function closeLightbox() {
+      const modal = document.getElementById('lightbox');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeLightbox();
+    });
+
+    // 2. Ideate Tabbed Figma Embed Switcher
+    const ideateEmbeds = [
+      {
+        url: 'https://www.figma.com/design/3MpseLw0TQwKTqsczPQo3B/Flowchart--wireframe--wireflow?node-id=0-1&p=f&t=iCxOI81tsSutKYXj-0'
+      },
+      {
+        url: 'https://www.figma.com/design/WfTMKqWHYGCwysdNkdHEnY/INFORMATION-ARCHITECTURE?node-id=0-1&t=kse7saVk6bUxDIcx-1'
+      },
+      {
+        url: 'https://www.figma.com/design/2uHBCbRBqHh7LMd5cZi6yK/UI-Kit?node-id=96-1852&t=R2DmIsZHrFoPJKD8-0'
+      }
+    ];
+
+    function switchIdeateEmbed(idx) {
+      const item = ideateEmbeds[idx];
+      if (!item) return;
+      document.getElementById('ideate-embed-frame').src =
+        'https://www.figma.com/embed?embed_host=share&url=' + encodeURIComponent(item.url);
+      document.getElementById('ideate-embed-link').href = item.url;
+      for (let i = 0; i < 3; i++) {
+        const btn = document.getElementById('ideate-tab-' + i);
+        if (i === idx) {
+          btn.className = 'px-4 py-2 rounded-full font-headline text-label-md bg-primary text-on-primary cursor-pointer transition-colors';
+        } else {
+          btn.className = 'px-4 py-2 rounded-full font-headline text-label-md bg-tint text-on-tint hover:bg-mint cursor-pointer transition-colors';
+        }
+      }
+    }
+
+    // 3. Interactive Phone Simulator (9 Sequential Real Figma Screens)
+    const protoSteps = [
+      { code: '01 · Splash', label: '01 / 09 · Splash', img: 'assets/untitled5/01 · Splash.png' },
+      { code: '02 · Pilih Peran', label: '02 / 09 · Pilih Peran', img: 'assets/untitled5/02 · Pilih peran.png' },
+      { code: '03 · Masuk', label: '03 / 09 · Masuk', img: 'assets/untitled5/03 · Masuk.png' },
+      { code: '04 · Beranda', label: '04 / 09 · Beranda', img: 'assets/untitled5/06 a· Beranda.png' },
+      { code: '05 · Cari', label: '05 / 09 · Cari UMKM', img: 'assets/untitled5/07 · Cari.png' },
+      { code: '06 · Kategori', label: '06 / 09 · Kategori Makanan', img: 'assets/untitled5/08· Makanan.png' },
+      { code: '07 · Detail UMKM', label: '07 / 09 · Detail Kuliner', img: 'assets/untitled5/12 · Detail kuliner.png' },
+      { code: '08 · Favorit & Pesan', label: '08 / 09 · Daftar Favorit', img: 'assets/untitled5/15 · Favorit.png' },
+      { code: '09 · Dashboard Penjual', label: '09 / 09 · Dashboard Pemilik Usaha', img: 'assets/untitled5/40 · Dashboard.png' }
+    ];
+
+    let currentProtoStep = 0;
+
+    function renderProtoPills() {
+      const bar = document.getElementById('proto-pill-bar');
+      bar.innerHTML = protoSteps
+        .map(
+          (s, i) =>
+            `<button type="button" onclick="setProtoStep(${i})" id="proto-pill-${i}" class="px-3.5 py-2 rounded-full font-headline text-label-sm cursor-pointer transition-colors ${
+              i === currentProtoStep
+                ? 'bg-primary text-on-primary shadow-sm'
+                : 'bg-cream border border-outline text-on-cream hover:bg-mint'
+            }">${s.code}</button>`
+        )
+        .join('');
+    }
+
+    function setProtoStep(index) {
+      currentProtoStep = index;
+      const step = protoSteps[index];
+      document.getElementById('proto-step-label').textContent = step.label;
+      const safeImg = step.img.replace(/'/g, "\\'");
+      document.getElementById('proto-screen-body').innerHTML =
+        `<img src="${step.img}" alt="${step.label}" onclick="openLightbox('${safeImg}', '${step.label}')" class="w-full h-[500px] object-contain bg-surface cursor-zoom-in block" />`;
+      renderProtoPills();
+    }
+
+    function nextProtoStep() {
+      setProtoStep((currentProtoStep + 1) % protoSteps.length);
+    }
+
+    function prevProtoStep() {
+      setProtoStep((currentProtoStep - 1 + protoSteps.length) % protoSteps.length);
+    }
+
+    setProtoStep(0);
+  </script>
+</body>
+</html>
